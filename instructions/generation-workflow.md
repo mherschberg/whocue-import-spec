@@ -32,7 +32,9 @@ action.
 
 ### 1. Gather Event And Source Inputs
 
-Collect only the inputs needed for a focused event-day list:
+Collect only the inputs needed for a focused event-day list. In community mode,
+an ongoing list of people from a community the user belongs to with no event,
+the event inputs change; see "Community mode" at the end of this step.
 
 - Event name, date, timezone, location, and public event URL when available.
 - The user's goal for the event.
@@ -77,6 +79,25 @@ your planned defaults and invite changes or objections before you act on them:
 State each default and let the user change any of them. "Proceed unless the user
 declines" is only valid when you actually stated the choice first.
 
+**Community mode.** When the Brief asks for an ongoing list of people from a
+community the user belongs to, such as coworkers or fellow alumni, rather than
+for an event, gather these instead of the event details:
+
+- The community and the user's place in it.
+- The source: a directory or workplace tool the user has connected and asked
+  you to use, public LinkedIn and web search, or a list the user supplies. If
+  none is named, ask which to use; do not stop because there is no event.
+- People already met or listed in earlier rounds, to leave out.
+- List size for the round: focused (about 10) or broad (20-25). "Everyone"
+  does not apply.
+- A label for the round, such as `Meet coworkers – round 2`, for `event.name`.
+  Omit dates and location unless the user supplies them.
+
+The other inputs and defaults above still apply. See "Coworkers, Alumni, And
+Other Communities" in `people-selection-guide.md` for sources, rounds, privacy
+rules, and directory photos; those privacy and photo rules also apply to
+internal events.
+
 If the user asks for a demo or sample, use synthetic people and organizations.
 Do not research or invent real people for demos.
 
@@ -86,6 +107,7 @@ Use public, event-relevant sources first: official agenda, speaker page,
 sponsor or exhibitor page, awards page, attendee directory supplied by the user,
 organization pages, and public professional profiles. Do not bypass logins,
 paywalls, privacy settings, robots restrictions, or private attendee systems.
+In community mode, use the source the user chose in Step 1.
 
 Some of the most useful sources are login-gated. LinkedIn is one example, but the
 event's own website, other sites, or the user's own systems such as a CRM may
@@ -201,6 +223,8 @@ preference from Step 1: by default, search public sources for an appropriate
 headshot and proceed unless the user declined. Use only public, appropriate
 images; never copy photos from private or login-gated pages, and skip anyone
 whose image cannot be sourced appropriately rather than guessing or misattributing.
+The one exception is photos from a directory the user has authorized, which go
+in the ZIP as `package_file` images only, never as `remote_url`.
 
 Choose one image approach per person:
 
@@ -290,7 +314,8 @@ Packages").
 ## Reusable Prompt Template
 
 Use this prompt with an external LLM when the user wants help creating a real
-WhoCue import file:
+WhoCue import file for an event. For community mode, replace the event inputs
+with the community, source, round label, and people already met from Step 1.
 
 ```text
 You are helping me create a WhoCue v1 import file for one event.
@@ -371,7 +396,10 @@ Before import, confirm:
   `priority` for under 30 people; around 6-8 for 30-100; confirmed with the user
   above that.
 - Images were searched for and included per the user's preference, using only
-  public, appropriate photos.
+  public, appropriate photos, or directory photos the user authorized as
+  `package_file` images.
+- In community mode, people from earlier rounds are left out, `event.name`
+  labels the round, and dates and location are omitted unless supplied.
 - The deliverable is a `.zip` import file the assistant created, unless the
   user asked for something else, and its manifest is JSON only.
 - The root object has only `schema_version`, `event`, and `people`.

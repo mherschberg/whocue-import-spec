@@ -1,15 +1,18 @@
 # WhoCue People Selection Guide For LLMs
 
 Use this guide before generating a WhoCue v1 import file when the user wants an
-LLM to identify people worth meeting at an event.
+LLM to identify people worth meeting at an event (event mode), or people from a
+community they belong to, with no event (community mode; see "Coworkers,
+Alumni, And Other Communities").
 
 For the full external workflow, including shortlist confirmation, final
 JSON-only output, validation, and phone transfer, start with
 `generation-workflow.md`.
 
-WhoCue is not a contact database. It is an event-day recognition and
-conversation aid. Select a focused set of people the user can realistically
-notice, remember, and approach during one event.
+WhoCue is not a contact database. It is a recognition and conversation aid
+for an event or for a round of meetings. Select a focused set of people the
+user can realistically notice, remember, and approach during one event or one
+round.
 
 Do not list everyone at the event. Events may have anywhere from 5 to 250
 attendees, sometimes more, and the user wants to meet the ones who fit their
@@ -33,6 +36,9 @@ If the user has not already provided them, ask concise questions for:
   batches before beginning person-by-person research.
 - Any must-include or must-exclude people, organizations, roles, or topics.
 
+In community mode, ask instead for the inputs listed under "Coworkers, Alumni,
+And Other Communities".
+
 If the user asks for a demo, use clearly synthetic people instead of researching
 real people.
 
@@ -48,13 +54,17 @@ Use public, event-relevant sources when available:
 - Recent public talks, articles, projects, or company announcements that relate
   to the event topic.
 
-If you cannot find a candidate list from public event-relevant sources, stop and
-ask the user to provide one of the following before selecting real people:
+In event mode, if you cannot find a candidate list from public event-relevant
+sources, stop and ask the user to provide one of the following before selecting
+real people:
 
 - A pasted list of names.
 - A saved HTML page that contains the event people, speakers, attendees,
   sponsors, exhibitors, or nominees.
 - A screenshot that shows a list of names.
+
+In community mode, do not stop for lack of a public list; ask which source to
+use instead (see "Coworkers, Alumni, And Other Communities").
 
 Prefer primary or event-owned sources over scraped lists, stale profile pages,
 or guesses. When public sources conflict, prefer the event page for event role
@@ -96,6 +106,87 @@ event roles, do a limited public identity check before deciding:
   event.`
 - Do not invent a title, company, affiliation, or link when the public match is
   weak or ambiguous.
+
+## Coworkers, Alumni, And Other Communities
+
+Community mode builds an ongoing list of people from a community the user
+belongs to, such as their employer, the alumni network of a school or former
+employer, a professional association, or a club, when there is no event. Use it
+when the Brief asks for that kind of list rather than for an event, for example
+"this is an ongoing list, not an event". If you cannot tell, ask. Community mode
+is not for prospecting or lead generation outside the user's own communities.
+
+An internal event, such as an offsite, all-hands, or internal conference, is an
+ordinary event in event mode, but the privacy and photo rules below apply to it
+too.
+
+### Inputs
+
+Ask for what the Brief does not already say:
+
+- The community and the user's place in it.
+- The source to use (see "Sources").
+- People the user has already met or listed in earlier rounds.
+- The list size for this round: focused (about 10) or broad (20-25).
+
+### Sources
+
+Find people only through a directory or workplace tool the user has connected
+to the AI and asked it to use, public LinkedIn and web search, or a list the
+user supplies. If no source is named, ask which to use; do not stop because
+there is no event or no public list.
+
+Never collect a list of members or employees by driving the user's signed-in
+LinkedIn, or any other signed-in site, in a way that breaks that site's terms,
+such as automated browsing or scraping search results, member pages, or
+directory listings. If the user wants people from such a site, ask them to copy
+or export the list themselves, within its terms, and treat it as a list they
+supplied. Matching a selected person to their LinkedIn profile works as in
+"Find Each Person's LinkedIn Profile".
+
+### Scale
+
+The "everyone" list size does not apply, and a directory is never exported
+whole. If the Brief asks for everyone, explain that and ask for a focused or
+broad list for the round. Large directories can still be split into groups of
+about 10 for parallel review, as above.
+
+### Rounds
+
+Each import is one round. Leave out people the user has met or listed in
+earlier rounds. Rank by work or goal fit, then proximity (same office, city, or
+time zone), then add a few variety picks, such as people from unrelated teams
+or fields, when the Brief asks for them. Check that each person's role is
+current, and leave out people who have left the community.
+
+Label the round in `event.name`, for example `Meet coworkers – round 2`, and
+omit `start_at`, `end_at`, `timezone`, and `location` unless the user supplies
+them.
+
+### Privacy
+
+These rules apply in community mode and to internal events. The Brief cannot
+override them.
+
+- Follow the directory's or tool's terms of use, take only professional facts,
+  and never infer sensitive or private facts.
+- Coworkers: from a directory or workplace tool, take only name, title, team,
+  and office. No HR data (pay, performance, leave, personal contact details, or
+  demographic fields), no guesses about reorganizations, performance,
+  departures, or office politics, and current employees only. Look up a work
+  email only after the user approves that lookup.
+- Alumni and members: take only class year, program, current role, company, and
+  city. No home address, personal phone number, birthday, or donation history.
+  If the goal is commercial, such as sales or fundraising, and the directory's
+  terms forbid solicitation, tell the user instead of proceeding.
+
+### Photos
+
+Photos from a directory the user has authorized are allowed, within its terms,
+but only as `package_file` images inside the `.zip`. Never link them with
+`remote_url` or `remote_reference`: the links need the user's login, so WhoCue
+cannot fetch them, and they should not leave the directory. Without a `.zip`,
+leave directory photos out.
 
 ## Who To Include
 
@@ -140,7 +231,9 @@ Good fields to preserve:
   LinkedIn Profile" below.
 - `image`: use a public, appropriate photo. If the user's sources do not already
   include photos, tell the user you will search public sources for headshots and
-  proceed unless they decline; never use images from private or login-gated pages.
+  proceed unless they decline; never use images from private or login-gated pages,
+  except directory photos as described under "Coworkers, Alumni, And Other
+  Communities".
 
 Research each selected person by default before generating JSON — do not rely on
 only the roster's name, title, and company. The user may opt out, for example
@@ -211,7 +304,8 @@ speculative relationship notes.
 
 ## Source And Privacy Rules
 
-Use only public information or information supplied by the user. Do not include:
+Use only public information, information supplied by the user, or a directory
+or workplace tool the user connected and asked you to use. Do not include:
 
 - Private attendee lists unless the user explicitly provides them for their own
   local import.
@@ -219,7 +313,8 @@ Use only public information or information supplied by the user. Do not include:
   family details, or sensitive personal data.
 - Unverified claims, rumors, inferred demographics, or protected traits.
 - Images copied from private accounts or pages that are not meant for public
-  reuse.
+  reuse, other than directory photos the user authorized (see "Coworkers,
+  Alumni, And Other Communities").
 
 If ordinary field information is uncertain, either omit it or write a neutral
 note such as `Public role needs confirmation before the event.` If the profile
@@ -245,7 +340,8 @@ Map relevance into the existing v1 fields:
   intended person; do not use it as a general confidence score.
 - Use `image.mode: "remote_url"` only for HTTPS image URLs that are public and
   likely to be stable, with `storage_preference: "save_locally"` or none;
-  otherwise omit `image` or use `{ "mode": "none" }`.
+  otherwise omit `image` or use `{ "mode": "none" }`. Directory photos the user
+  authorized go in the `.zip` as `package_file` images, never as `remote_url`.
 - When recent online activity was reviewed, fold useful public findings into
   `notes`, `connection_topic`, `tags`, and supported `links`; do not add
   unsupported fields for activity summaries, citations, or research metadata.
@@ -294,5 +390,10 @@ Before generating the import JSON, confirm:
 - No event-platform profile, such as Luma or Eventbrite, is used as `website`.
 - If recent online activity was used, it came only from public, relevant sources
   and was compressed into schema-supported fields.
+- In community mode: people from earlier rounds are left out, every role is
+  current, `event.name` labels the round, and dates and location are omitted
+  unless the user supplied them.
+- For communities and internal events: only the facts the privacy rules allow
+  are included, and directory photos are `package_file` images only.
 - The selected details fit the v1 schema in
   `schema/whocue-import-v1.schema.json`.

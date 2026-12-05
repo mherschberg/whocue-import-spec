@@ -2,7 +2,14 @@
 
 **Instruction ID:** `whocue.event-prep.instructions`  
 **Version:** `1.1.0`  
-**Status:** current
+**Status:** superseded by [v1.2.0](event-prep-v1.2.0.md)
+
+> **Notice, 2026-12-05.** This version has no community mode, so it makes the AI stop when a
+> Brief asks for an ongoing list of people from a community the user belongs to, such as
+> coworkers or fellow alumni, rather than for an event. Follow
+> [`event-prep-v1.2.0.md`](event-prep-v1.2.0.md) instead; it keeps this version's event behavior,
+> adds community mode, and replaces this version for every Event Prep prompt, including prompts
+> 1.0.0 and 1.1.0. The text below is unchanged.
 
 Use these instructions when a user asks you to turn event material into a WhoCue import file.
 They are the full instructions referenced by WhoCue's Event Prep prompt version 1.1.0, and they

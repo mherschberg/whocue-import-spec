@@ -12,8 +12,9 @@ For the full source-gathering, shortlist confirmation, validation, and phone
 transfer sequence, start with `generation-workflow.md`.
 
 If the user gives you an attendee list, agenda, or event page, or asks you to
-find people for an event, first use `instructions/people-selection-guide.md` to
-choose the people who fit the user's goal. Do not convert the whole list unless
+find people for an event or from a community they belong to (community mode),
+first use `instructions/people-selection-guide.md` to choose the people who fit
+the user's goal. Do not convert the whole list unless
 the user explicitly asks for everyone. That guide covers public-source
 research, relevance ranking, privacy limits, and how to map event value into
 WhoCue fields. Use this file for the final JSON protocol.
@@ -104,7 +105,10 @@ ahead of the event; include `phone` only when the user supplied it.
 When the user's sources do not already include photos, tell the user you will
 search public sources for headshots and proceed unless they decline. Use only
 public, appropriate images; never copy photos from private or login-gated pages,
-and never invent or misattribute a photo.
+and never invent or misattribute a photo. The one exception is photos from a
+directory the user has authorized, which go in the ZIP as `package_file` images
+only (see "Coworkers, Alumni, And Other Communities" in
+`people-selection-guide.md`).
 
 Keep research evidence out of the final JSON. Citations, confidence scores,
 source URLs used as evidence, ranking rationale, and speaker-session notes may
@@ -154,6 +158,10 @@ Allowed `event` fields:
 - `timezone`: optional IANA-style value such as `America/New_York`.
 - `location`: optional, 1-160 characters.
 - `description`: optional, 1-1,000 characters.
+
+In community mode there is no event: use `name` to label the round, for
+example `Meet coworkers – round 2`, and omit `start_at`, `end_at`, `timezone`,
+and `location` unless the user supplies them.
 
 If only an event date is known, use local `00:00:00` for `start_at`, local
 `23:59:59` for `end_at`, include the offset in each timestamp, and include
@@ -296,6 +304,8 @@ Image rules:
   `.webp`.
 - Package and remote images must stay within a 2 MiB image-file limit and a 2048
   x 2048 decoded-image envelope.
+- Photos from a directory the user authorized use `package_file` only, never
+  `remote_url`: their URLs need the user's login.
 
 ## Final Self-Check Before Output
 
@@ -306,7 +316,7 @@ Before producing the file, check:
 - The top-level object has only `schema_version`, `event`, and `people`.
 - Every object uses only allowed fields.
 - `event.name` and every `person.name` are present and non-blank.
-- Every selected person has a clear event-specific relevance reason in
+- Every selected person has a clear relevance reason for the event or round in
   `connection_topic`, `notes`, `priority`, `tags`, or a combination of those
   fields.
 - No optional field is `null`, blank, or invented from private data.

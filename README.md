@@ -51,7 +51,8 @@ Schema v1 is represented by:
 - `instructions/llm-generator-instructions.md` - prompt/instruction text for
   LLMs or other generators.
 - `instructions/people-selection-guide.md` - public guidance for LLMs that need
-  to find relevant people for an event before generating the import file.
+  to find relevant people for an event, or from a community the user belongs
+  to, before generating the import file.
 
 The v1 contract uses strict unknown-field rejection, required top-level
 `schema_version`, `event`, and `people`, explicit image modes, bounded field and
@@ -88,9 +89,11 @@ Event Prep prompt content is represented by:
   2020-12 contract for catalog format 1.0.
 - `prompts/event-prep-prompt-catalog-v1.json` - the fixed prompt and versioned
   app-provided Brief Templates.
-- `instructions/event-prep-v1.1.0.md` - the pinned full instruction set named
-  by the catalog. `instructions/event-prep-v1.0.0.md` is superseded by it and
-  carries a notice saying so.
+- `instructions/event-prep-v1.2.0.md` - the current full instruction set, with
+  event mode for events and community mode for an ongoing list of people from a
+  community the user belongs to. It replaces `instructions/event-prep-v1.1.0.md`
+  and `instructions/event-prep-v1.0.0.md` for every Event Prep prompt; both
+  carry a notice saying so.
 - `instructions/event-prep-brief-guide.md` - guidance for writing a concise
   free-form Brief or maintaining custom full instructions outside WhoCue.
 
@@ -100,12 +103,13 @@ Brief when a template changes, and never downloads prompt content at runtime.
 
 ## Quick Start For LLMs
 
-When a user asks an LLM to create a WhoCue file for an event:
+When a user asks an LLM to create a WhoCue file for an event, or for a round of
+people from a community they belong to (community mode):
 
 1. Read `instructions/generation-workflow.md` for the end-to-end sequence from
    source gathering to phone import.
 2. Read `instructions/people-selection-guide.md` to decide who belongs in the
-   user's event-day list and what evidence is relevant.
+   user's list and what evidence is relevant.
 3. Read `PROTOCOL.md` for the concise public file-format protocol.
 4. Read `instructions/llm-generator-instructions.md` to produce the final JSON
    shape.
