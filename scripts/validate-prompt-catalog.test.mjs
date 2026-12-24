@@ -58,7 +58,17 @@ test("catalog identities, versions, and authoring labels are coherent", () => {
 
   assert.deepEqual(
     catalog.brief_templates.map((template) => template.title),
-    ["General networking", "Customers", "Investors", "Partners", "Candidates", "Employers"],
+    [
+      "General networking",
+      "Customers",
+      "Investors",
+      "Partners",
+      "Candidates",
+      "Employers",
+      "Internal event",
+      "Meet coworkers",
+      "Alumni network",
+    ],
   );
   for (const template of catalog.brief_templates) {
     for (const label of [
