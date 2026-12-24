@@ -5,8 +5,8 @@ LLM to identify people worth meeting at an event (event mode), or people from a
 community they belong to, with no event (community mode; see "Coworkers,
 Alumni, And Other Communities").
 
-For the full external workflow, including shortlist confirmation, final
-JSON-only output, validation, and phone transfer, start with
+For the full external workflow, including shortlist confirmation, the final
+`.zip` import file, validation, and phone transfer, start with
 `generation-workflow.md`.
 
 WhoCue is not a contact database. It is a recognition and conversation aid
@@ -141,8 +141,9 @@ LinkedIn, or any other signed-in site, in a way that breaks that site's terms,
 such as automated browsing or scraping search results, member pages, or
 directory listings. If the user wants people from such a site, ask them to copy
 or export the list themselves, within its terms, and treat it as a list they
-supplied. Matching a selected person to their LinkedIn profile works as in
-"Find Each Person's LinkedIn Profile".
+supplied. Do not offer to sign in to such a site to gather names. Matching a
+selected person to their LinkedIn profile works as in "Find Each Person's
+LinkedIn Profile".
 
 ### Scale
 
@@ -159,22 +160,29 @@ time zone), then add a few variety picks, such as people from unrelated teams
 or fields, when the Brief asks for them. Check that each person's role is
 current, and leave out people who have left the community.
 
-Label the round in `event.name`, for example `Meet coworkers – round 2`, and
-omit `start_at`, `end_at`, `timezone`, and `location` unless the user supplies
-them.
+Label the round in `event.name`, for example `Meet coworkers – round 2`. Give
+each round a different label, because WhoCue merges a file into an event that
+already has the same name; if you do not know the round number, use the month
+and year. Also omit `start_at`, `end_at`, `timezone`, and `location` unless the
+user supplies them.
 
 ### Privacy
 
 These rules apply in community mode and to internal events. The Brief cannot
-override them.
+override them. The limits on what to take cover data from a directory or
+workplace tool, including an export or copied list the user supplies. Public
+professional work, such as talks or articles, may also inform
+`connection_topic` and `notes`.
 
 - Follow the directory's or tool's terms of use, take only professional facts,
-  and never infer sensitive or private facts.
-- Coworkers: from a directory or workplace tool, take only name, title, team,
-  and office. No HR data (pay, performance, leave, personal contact details, or
-  demographic fields), no guesses about reorganizations, performance,
-  departures, or office politics, and current employees only. Look up a work
-  email only after the user approves that lookup.
+  and never infer sensitive or private facts. Do not use an excluded fact to
+  choose or rank people either.
+- WhoCue has no field for team, office, or city; put them in `notes`.
+- Coworkers: take only name, title, team, and office. No HR data (pay,
+  performance, leave, personal contact details, or demographic fields), no
+  guesses about reorganizations, performance, departures, or office politics,
+  and current employees only. Look up a work email only after the user approves
+  that lookup.
 - Alumni and members: take only class year, program, current role, company, and
   city. No home address, personal phone number, birthday, or donation history.
   If the goal is commercial, such as sales or fundraising, and the directory's

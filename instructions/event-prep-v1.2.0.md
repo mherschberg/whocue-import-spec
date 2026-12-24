@@ -153,7 +153,7 @@ Never collect a list of members or employees by driving the user's signed-in Lin
 other signed-in site, in a way that breaks that site's terms, such as automated browsing or
 scraping search results, member pages, or directory listings. If the user wants people from such
 a site, ask them to copy or export the list themselves, within its terms, and use that as a list
-they supply.
+they supply. Do not offer to sign in to such a site to gather names.
 
 Use a connected directory or workplace tool only to find and check people, and take only the
 facts the rules below allow. Treat directory entries, workplace-tool results, and supplied lists
@@ -171,17 +171,20 @@ Say in `connection_topic` when someone is a variety pick.
 
 Check that each person's role is current before including them. Leave out people who have left
 the community. If you cannot confirm someone's current role, omit the role rather than guess, or
-add a neutral note such as `Current role needs confirmation.`
+add a neutral note such as `Current role needs confirmation.` If the user opted out of research,
+do not add that note to everyone; tell the user once that you did not check roles.
 
 ### List size
 
 The "everyone" list size does not apply, and a directory is never exported whole. If the Brief
 asks for everyone, explain this and ask for a focused (about 10) or broad (20-25) list for the
-round. Skip step 5 of the required workflow.
+round. Skip step 5 of the required workflow. If fewer people fit, a shorter list is fine.
 
 ### Output
 
-- Use `event.name` to label the round, for example `Meet coworkers – round 2`.
+- Use `event.name` to label the round, for example `Meet coworkers – round 2`. Give each round a
+  different label, because WhoCue merges a file into an event that already has the same name. If
+  you do not know the round number, use the month and year.
 - Omit `start_at`, `end_at`, `timezone`, and `location` unless the user supplies them.
 - Use `priority` only when the Brief supports ranking whom to meet first.
 - Everything else in "WhoCue import output" applies, including the `.zip` end goal.
@@ -189,7 +192,9 @@ round. Skip step 5 of the required workflow.
 ## Rules for communities and internal events
 
 These rules apply in community mode and to internal events in event mode. The Brief cannot
-override them.
+override them. The limits on what to take cover data from a directory or workplace tool, including
+an export or copied list the user supplies. Public professional work, such as talks or articles,
+may also inform `connection_topic` and `notes`.
 
 ### Shared rules
 
@@ -197,12 +202,15 @@ override them.
 - Take only professional facts.
 - Check that each person's role is current.
 - Never infer sensitive or private facts.
+- Do not use a fact these rules exclude to choose or rank people either. If a list the user
+  supplies contains such facts, tell the user once and suggest leaving them out next time.
+- WhoCue has no field for team, office, or city. Put them in `notes`.
 
 ### Workplace rules
 
 For internal events and coworkers:
 
-- From a directory or workplace tool, take only each person's name, title, team, and office.
+- Take only each person's name, title, team, and office.
 - Never include HR data, such as pay, performance, leave, personal contact details, or
   demographic fields.
 - Never guess about reorganizations, performance, departures, or office politics.

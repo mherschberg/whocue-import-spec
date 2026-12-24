@@ -160,8 +160,9 @@ Allowed `event` fields:
 - `description`: optional, 1-1,000 characters.
 
 In community mode there is no event: use `name` to label the round, for
-example `Meet coworkers – round 2`, and omit `start_at`, `end_at`, `timezone`,
-and `location` unless the user supplies them.
+example `Meet coworkers – round 2`, with a different label for each round, and
+omit `start_at`, `end_at`, `timezone`, and `location` unless the user supplies
+them.
 
 If only an event date is known, use local `00:00:00` for `start_at`, local
 `23:59:59` for `end_at`, include the offset in each timestamp, and include

@@ -91,9 +91,12 @@ for an event, gather these instead of the event details:
 - List size for the round: focused (about 10) or broad (20-25). "Everyone"
   does not apply.
 - A label for the round, such as `Meet coworkers – round 2`, for `event.name`.
+  Give each round a different label so WhoCue does not merge it into an earlier
+  one.
   Omit dates and location unless the user supplies them.
 
-The other inputs and defaults above still apply. See "Coworkers, Alumni, And
+The other inputs and defaults above still apply, except that you do not offer
+to sign in to a site to gather names. See "Coworkers, Alumni, And
 Other Communities" in `people-selection-guide.md` for sources, rounds, privacy
 rules, and directory photos; those privacy and photo rules also apply to
 internal events.
